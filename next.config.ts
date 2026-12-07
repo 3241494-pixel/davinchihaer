@@ -6,7 +6,11 @@ const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   images: {
-    unoptimized: true,
+    // Копии под ширину экрана готовит scripts/resize-images.mjs перед сборкой.
+    loader: "custom",
+    loaderFile: "./src/lib/images/loader.ts",
+    imageSizes: [384],
+    deviceSizes: [640, 828, 1080, 1200],
   },
 };
 
