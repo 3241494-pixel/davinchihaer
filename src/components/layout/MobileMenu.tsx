@@ -3,7 +3,7 @@
 import { Link } from "@/i18n/navigation";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/components/ui/cn";
-import { IconChevronDown, IconClose, IconTelegram } from "@/components/ui/icons";
+import { IconChevronDown, IconClose, IconTelegram, IconWhatsApp } from "@/components/ui/icons";
 import { useTypedMessages } from "@/i18n/use-messages";
 import { getNavItems } from "./nav-items";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -17,9 +17,10 @@ export interface MobileMenuProps {
   onClose: () => void;
   categories: CategoryLink[];
   telegramHref: string;
+  whatsappHref: string | null;
 }
 
-export function MobileMenu({ open, onClose, categories, telegramHref }: MobileMenuProps) {
+export function MobileMenu({ open, onClose, categories, telegramHref, whatsappHref }: MobileMenuProps) {
   const ru = useTypedMessages();
   const navItems = getNavItems(ru);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -162,6 +163,21 @@ export function MobileMenu({ open, onClose, categories, telegramHref }: MobileMe
           <IconTelegram className="size-5" />
           {ru.header.telegramLink}
         </a>
+        {whatsappHref && (
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onClose}
+            className={cn(
+              "inline-flex items-center gap-2 text-sm font-medium text-ink",
+              "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-strong",
+            )}
+          >
+            <IconWhatsApp className="size-5" />
+            {ru.header.whatsappLink}
+          </a>
+        )}
       </div>
     </div>
   );

@@ -5,7 +5,7 @@ import { ColorSwatch } from "@/components/ui/ColorSwatch";
 import { getColors } from "@/lib/content/products";
 import { pickLocale } from "@/lib/content/locale";
 import { getPageContent } from "@/lib/content/pages";
-import { buildTelegramLink } from "@/lib/messenger";
+import { buildTelegramLink, buildWhatsAppLink } from "@/lib/messenger";
 import { setRequestLocale } from "next-intl/server";
 import { getTypedMessages } from "@/i18n/get-messages";
 import { buildLanguageAlternates } from "@/i18n/alternates";
@@ -34,6 +34,7 @@ export default async function ColorMatchPage({ params }: PageProps) {
   const Content = page?.default;
   const colors = getColors();
   const telegramHref = buildTelegramLink();
+  const whatsappHref = buildWhatsAppLink();
   const copy = ru.pages.guides.colorMatch;
 
   return (
@@ -75,11 +76,20 @@ export default async function ColorMatchPage({ params }: PageProps) {
           <div className="flex flex-col gap-3 rounded-base border border-border bg-surface p-6">
             <h2 className="font-heading text-xl text-ink-strong">{copy.photoCalloutTitle}</h2>
             <p className="max-w-xl text-sm text-ink-muted">{copy.photoCalloutText}</p>
-            <Button asChild variant="secondary" className="self-start">
-              <a href={telegramHref} target="_blank" rel="noopener noreferrer">
-                {copy.photoCalloutCta}
-              </a>
-            </Button>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Button asChild variant="secondary" className="self-start">
+                <a href={telegramHref} target="_blank" rel="noopener noreferrer">
+                  {copy.photoCalloutCta}
+                </a>
+              </Button>
+              {whatsappHref && (
+                <Button asChild variant="secondary" className="self-start">
+                  <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
+                    {copy.photoCalloutCtaWhatsapp}
+                  </a>
+                </Button>
+              )}
+            </div>
           </div>
         </div>
       }

@@ -2,8 +2,8 @@ import { getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/Button";
 import { Video } from "@/components/ui/Video";
-import { IconTelegram } from "@/components/ui/icons";
-import { buildTelegramLink } from "@/lib/messenger";
+import { IconTelegram, IconWhatsApp } from "@/components/ui/icons";
+import { buildTelegramLink, buildWhatsAppLink } from "@/lib/messenger";
 import { getTypedMessages } from "@/i18n/get-messages";
 import type { Locale } from "@/i18n/routing";
 
@@ -17,6 +17,7 @@ export async function Hero() {
   const locale = (await getLocale()) as Locale;
   const copy = ru.home.hero;
   const telegramHref = buildTelegramLink({ locale });
+  const whatsappHref = buildWhatsAppLink({ locale });
 
   const text = (
     <>
@@ -25,7 +26,7 @@ export async function Hero() {
         {copy.title}
       </h1>
       <p className="max-w-md leading-relaxed text-bg/80">{copy.subtitle}</p>
-      <div className="flex flex-col gap-3 sm:flex-row">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <Button asChild variant="inverse" size="lg">
           <Link href="/catalog/hair">{copy.ctaPrimary}</Link>
         </Button>
@@ -35,6 +36,14 @@ export async function Hero() {
             {copy.ctaSecondary}
           </a>
         </Button>
+        {whatsappHref && (
+          <Button asChild variant="outline-inverse" size="lg">
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
+              <IconWhatsApp className="size-5" />
+              {ru.header.whatsappLink}
+            </a>
+          </Button>
+        )}
       </div>
     </>
   );

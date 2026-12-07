@@ -523,6 +523,7 @@
         "photoCalloutTitle": "Send a photo in daylight",
         "photoCalloutText": "Photograph your hair at the roots and along its length in natural daylight, without flash or filters — artificial light and phone cameras distort colour. Send the photo on Telegram, and we'll help match the closest option from the palette.",
         "photoCalloutCta": "Send a photo on Telegram",
+        "photoCalloutCtaWhatsapp": "Send a photo on WhatsApp",
         "paletteHeading": "Colour palette"
       },
       "chooseLength": {

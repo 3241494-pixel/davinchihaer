@@ -170,6 +170,7 @@ export default async function ProductPage({
             locale={locale}
             leadLabel={ru.product.cta.leadForm}
             telegramLabel={ru.product.cta.telegram}
+            whatsappLabel={ru.header.whatsappLink}
           />
         }
       />

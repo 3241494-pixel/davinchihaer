@@ -1,9 +1,9 @@
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { IconTelegram } from "@/components/ui/icons";
+import { IconTelegram, IconWhatsApp } from "@/components/ui/icons";
 import { cn } from "@/components/ui/cn";
 import { Link } from "@/i18n/navigation";
-import { buildTelegramLink } from "@/lib/messenger";
+import { buildTelegramLink, buildWhatsAppLink } from "@/lib/messenger";
 import { getLocale } from "next-intl/server";
 import { getTypedMessages } from "@/i18n/get-messages";
 import type { Locale } from "@/i18n/routing";
@@ -19,13 +19,14 @@ export interface CtaBandProps {
 
 /**
  * Повторный призыв к действию посреди страницы: подбор оттенка, длины и густоты.
- * Одна главная кнопка (заявка) и контурная (Telegram).
+ * Одна главная кнопка (заявка) и контурные (Telegram, WhatsApp).
  */
 export async function CtaBand({ leadPage, tone = "light" }: CtaBandProps) {
   const ru = await getTypedMessages();
   const locale = (await getLocale()) as Locale;
   const copy = ru.ctaBand;
   const dark = tone === "dark";
+  const whatsappHref = buildWhatsAppLink({ locale });
 
   return (
     <section className={dark ? "bg-ink text-bg" : "bg-surface-alt text-ink"}>
@@ -73,6 +74,18 @@ export async function CtaBand({ leadPage, tone = "light" }: CtaBandProps) {
               {copy.telegram}
             </a>
           </Button>
+          {whatsappHref && (
+            <Button
+              asChild
+              variant={dark ? "outline-inverse" : "secondary"}
+              size="lg"
+            >
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
+                <IconWhatsApp className="size-5" />
+                {ru.header.whatsappLink}
+              </a>
+            </Button>
+          )}
         </div>
       </Container>
     </section>

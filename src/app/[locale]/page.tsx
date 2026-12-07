@@ -57,6 +57,7 @@ export default async function Home({
             locale={locale}
             leadLabel={ru.ctaBand.primary}
             telegramLabel={ru.ctaBand.telegram}
+            whatsappLabel={ru.header.whatsappLink}
           />
         }
       />

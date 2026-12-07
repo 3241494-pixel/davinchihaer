@@ -3,7 +3,8 @@
 import { Link } from "@/i18n/navigation";
 import { useEffect, useState } from "react";
 import { cn } from "@/components/ui/cn";
-import { IconMenu, IconTelegram } from "@/components/ui/icons";
+import { IconMenu, IconTelegram, IconWhatsApp } from "@/components/ui/icons";
+import { buildWhatsAppLink } from "@/lib/messenger";
 import { useTypedMessages } from "@/i18n/use-messages";
 import { siteConfig } from "@/config/site";
 import { Logo } from "./Logo";
@@ -20,6 +21,7 @@ export interface HeaderClientProps {
 
 export function HeaderClient({ categories }: HeaderClientProps) {
   const ru = useTypedMessages();
+  const whatsappHref = buildWhatsAppLink();
   const navItems = getNavItems(ru);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -84,6 +86,20 @@ export function HeaderClient({ categories }: HeaderClientProps) {
             >
               <IconTelegram className="size-5" />
             </a>
+            {whatsappHref && (
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={ru.header.whatsappLink}
+                className={cn(
+                  "hidden size-9 items-center justify-center rounded-base text-ink transition-colors duration-200 hover:bg-surface xl:inline-flex",
+                  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-strong",
+                )}
+              >
+                <IconWhatsApp className="size-5" />
+              </a>
+            )}
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
@@ -106,6 +122,7 @@ export function HeaderClient({ categories }: HeaderClientProps) {
         onClose={() => setMobileOpen(false)}
         categories={categories}
         telegramHref={siteConfig.telegramBotUrl}
+        whatsappHref={whatsappHref}
       />
     </>
   );
