@@ -55,7 +55,7 @@ export const siteConfig: SiteConfig = {
     idNumber: "322779926",
   },
   url: "https://davinchihair.com",
-  indexable: false,
+  indexable: true,
   // Рабочий контакт для заявок (Роман, 2026-10-20).
   telegramBotUrl: "https://t.me/svetlana_delyagina",
   instagramUrl: "https://www.instagram.com/da_vinchi.hair/",
