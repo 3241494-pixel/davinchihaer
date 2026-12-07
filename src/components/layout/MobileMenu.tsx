@@ -74,7 +74,7 @@ export function MobileMenu({ open, onClose, categories, telegramHref }: MobileMe
       aria-modal="true"
       aria-label={ru.header.mobileMenuLabel}
       tabIndex={-1}
-      className="animate-fade-in fixed inset-0 z-50 flex flex-col overflow-y-auto bg-bg focus:outline-none md:hidden"
+      className="animate-fade-in fixed inset-0 z-50 flex flex-col overflow-y-auto bg-bg focus:outline-none xl:hidden"
     >
       <div className="flex items-center justify-between border-b border-border px-4 py-4">
         <span className="font-heading text-xl text-ink-strong">Da Vinchi Hair</span>
