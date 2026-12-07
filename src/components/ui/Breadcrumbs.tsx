@@ -1,6 +1,10 @@
 import { Link } from "@/i18n/navigation";
 import { cn } from "./cn";
+import { getLocale } from "next-intl/server";
 import { getTypedMessages } from "@/i18n/get-messages";
+import type { Locale } from "@/i18n/routing";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema } from "@/lib/seo/json-ld";
 
 export interface BreadcrumbItem {
   label: string;
@@ -25,6 +29,8 @@ export async function Breadcrumbs({
     { label: homeLabel ?? ru.breadcrumbs.home, href: homeHref },
     ...items,
   ];
+
+  const locale = (await getLocale()) as Locale;
 
   return (
     <nav aria-label={ru.breadcrumbs.ariaLabel} className={cn("text-sm", className)}>
@@ -54,6 +60,7 @@ export async function Breadcrumbs({
           );
         })}
       </ol>
+      <JsonLd data={breadcrumbSchema(allItems, locale)} />
     </nav>
   );
 }

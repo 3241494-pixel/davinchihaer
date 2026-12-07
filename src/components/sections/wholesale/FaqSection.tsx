@@ -5,6 +5,8 @@ import {
   AccordionTrigger,
 } from "@/components/ui/Accordion";
 import { getTypedMessages } from "@/i18n/get-messages";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { faqSchema } from "@/lib/seo/json-ld";
 
 export async function FaqSection() {
   const ru = await getTypedMessages();
@@ -19,6 +21,7 @@ export async function FaqSection() {
           </AccordionItem>
         ))}
       </Accordion>
+      <JsonLd data={faqSchema(ru.wholesale.faq.items)} />
     </div>
   );
 }

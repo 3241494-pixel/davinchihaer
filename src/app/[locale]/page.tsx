@@ -19,6 +19,8 @@ import { Reviews } from "@/components/sections/home/Reviews";
 import { FaqSection } from "@/components/sections/home/FaqSection";
 import { ContactLeadSection } from "@/components/sections/home/ContactLeadSection";
 import type { Locale } from "@/i18n/routing";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { organizationSchema, websiteSchema } from "@/lib/seo/json-ld";
 
 export default async function Home({
   params,
@@ -31,6 +33,7 @@ export default async function Home({
 
   return (
     <>
+      <JsonLd data={[organizationSchema(locale), websiteSchema(locale)]} />
       <Hero />
       <Marquee />
 

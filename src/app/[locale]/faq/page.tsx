@@ -10,6 +10,8 @@ import { getTypedMessages } from "@/i18n/get-messages";
 import { setRequestLocale } from "next-intl/server";
 import { buildLanguageAlternates } from "@/i18n/alternates";
 import type { Locale } from "@/i18n/routing";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { faqSchema } from "@/lib/seo/json-ld";
 
 type PageProps = { params: Promise<{ locale: Locale }> };
 
@@ -28,21 +30,6 @@ export default async function FaqPage({ params }: PageProps) {
   setRequestLocale(locale);
   const ru = await getTypedMessages();
   const { categories } = ru.pages.faqPage;
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: categories.flatMap((category) =>
-      category.items.map((item) => ({
-        "@type": "Question",
-        name: item.question,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: item.answer,
-        },
-      })),
-    ),
-  };
 
   return (
     <ContentPageLayout
@@ -66,10 +53,7 @@ export default async function FaqPage({ params }: PageProps) {
         </div>
       }
     >
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      <JsonLd data={faqSchema(categories.flatMap((category) => category.items))} />
     </ContentPageLayout>
   );
 }
