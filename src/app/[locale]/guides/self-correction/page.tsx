@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const ru = await getTypedMessages();
   return {
   alternates: buildLanguageAlternates("/guides/self-correction", locale),
-  title: `${ru.pages.guides.selfCorrection.title} | Da Vinchi Hair`,
+  title: `${ru.pages.guides.selfCorrection.title}`,
   description: ru.pages.guides.selfCorrection.description,
 };
 }

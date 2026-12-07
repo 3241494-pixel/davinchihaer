@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   setRequestLocale(locale);
   const ru = await getTypedMessages();
   return {
-    title: `${ru.wholesale.hero.title} | Da Vinchi Hair`,
+    title: `${ru.wholesale.hero.title}`,
     description: ru.wholesale.hero.subtitle,
     alternates: buildLanguageAlternates("/wholesale", locale),
   };

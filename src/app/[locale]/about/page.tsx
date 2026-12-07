@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const ru = await getTypedMessages();
   return {
   alternates: buildLanguageAlternates("/about", locale),
-  title: `${ru.pages.about.title} | Da Vinchi Hair`,
+  title: `${ru.pages.about.title}`,
   description: ru.pages.about.intro,
 };
 }

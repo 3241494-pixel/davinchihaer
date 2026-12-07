@@ -23,7 +23,7 @@ export async function generateMetadata({
   const ru = await getTypedMessages();
   return {
     alternates: buildLanguageAlternates("/technology/bio-tape", locale),
-    title: `${ru.pages.technology.bioTape.title} | Da Vinchi Hair`,
+    title: `${ru.pages.technology.bioTape.title}`,
     description: ru.pages.technology.bioTape.description,
   };
 }

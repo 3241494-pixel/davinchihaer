@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { NextIntlClientProvider } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -30,6 +30,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
+  const t = await getTranslations({ locale, namespace: "meta" });
+  const description = t("siteDescription");
+  // Превью ссылки в соцсетях и мессенджерах — на английском для всех языков (Роман, 2026-12-07).
+  const shareDescription = t("shareDescription");
 
   return {
     metadataBase: new URL(siteConfig.url),
@@ -37,7 +41,7 @@ export async function generateMetadata({
       default: "Da Vinchi Hair",
       template: "%s | Da Vinchi Hair",
     },
-    description: "Волосы и системы для ленточного наращивания Tape-In",
+    description,
     alternates: buildLanguageAlternates("/", locale),
     robots: siteConfig.indexable
       ? { index: true, follow: true }
@@ -46,10 +50,12 @@ export async function generateMetadata({
       locale: OG_LOCALE[locale],
       alternateLocale: routing.locales.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
       siteName: "Da Vinchi Hair",
+      description: shareDescription,
       images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Da Vinchi Hair" }],
     },
     twitter: {
       card: "summary_large_image",
+      description: shareDescription,
       images: ["/og-image.jpg"],
     },
   };

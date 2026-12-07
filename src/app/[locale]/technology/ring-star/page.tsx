@@ -23,7 +23,7 @@ export async function generateMetadata({
   const ru = await getTypedMessages();
   return {
     alternates: buildLanguageAlternates("/technology/ring-star", locale),
-    title: `${ru.pages.technology.ringStar.title} | Da Vinchi Hair`,
+    title: `${ru.pages.technology.ringStar.title}`,
     description: ru.pages.technology.ringStar.description,
   };
 }

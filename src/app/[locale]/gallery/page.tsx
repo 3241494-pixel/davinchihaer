@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const ru = await getTypedMessages();
   return {
   alternates: buildLanguageAlternates("/gallery", locale),
-  title: `${ru.pages.gallery.title} | Da Vinchi Hair`,
+  title: `${ru.pages.gallery.title}`,
   description: ru.pages.gallery.description,
 };
 }
