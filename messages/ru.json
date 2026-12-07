@@ -55,7 +55,8 @@
       "privacy": "Политика конфиденциальности",
       "terms": "Условия использования"
     },
-    "copyright": "© {year} Da Vinchi Hair. Все права защищены."
+    "copyright": "© {year} Da Vinchi Hair. Все права защищены.",
+    "owner": "Индивидуальный предприниматель {name} (Грузия), идентификационный номер {id}"
   },
   "telegramFloating": {
     "label": "Написать в Telegram"

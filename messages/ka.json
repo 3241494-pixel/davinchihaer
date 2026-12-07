@@ -55,7 +55,8 @@
       "privacy": "კონფიდენციალურობის პოლიტიკა",
       "terms": "მომსახურების პირობები"
     },
-    "copyright": "© {year} Da Vinchi Hair. ყველა უფლება დაცულია."
+    "copyright": "© {year} Da Vinchi Hair. ყველა უფლება დაცულია.",
+    "owner": "ინდივიდუალური მეწარმე {name} (საქართველო), საიდენტიფიკაციო ნომერი {id}"
   },
   "telegramFloating": {
     "label": "მოგვწერეთ Telegram-ში"

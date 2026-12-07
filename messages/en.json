@@ -55,7 +55,8 @@
       "privacy": "Privacy Policy",
       "terms": "Terms of Use"
     },
-    "copyright": "© {year} Da Vinchi Hair. All rights reserved."
+    "copyright": "© {year} Da Vinchi Hair. All rights reserved.",
+    "owner": "Individual entrepreneur {name} (Georgia), ID number {id}"
   },
   "telegramFloating": {
     "label": "Message us on Telegram"

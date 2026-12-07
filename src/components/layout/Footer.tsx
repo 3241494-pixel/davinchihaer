@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import type { CatalogSection } from "@/lib/content/types";
-import { formatSiteAddress, siteConfig } from "@/config/site";
+import { formatSiteAddress, formatSiteOwner, siteConfig } from "@/config/site";
 import { getLocale } from "next-intl/server";
 import { getTypedMessages } from "@/i18n/get-messages";
 import type { Locale } from "@/i18n/routing";
@@ -161,9 +161,12 @@ export async function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col gap-4 border-t border-border pt-6 md:flex-row md:items-center md:justify-between">
-          <p className="text-xs text-ink-muted">
-            {ru.footer.copyright.replace("{year}", String(year))}
-          </p>
+          <div className="flex flex-col gap-1">
+            <p className="text-xs text-ink-muted">
+              {ru.footer.copyright.replace("{year}", String(year))}
+            </p>
+            <p className="text-xs text-ink-muted">{formatSiteOwner(ru.footer.owner, locale)}</p>
+          </div>
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/privacy" className={cn(footerLinkClasses, "text-xs")}>
               {ru.footer.legal.privacy}
