@@ -38,6 +38,7 @@ export default async function CatalogMaterialsPage({ params }: PageProps) {
         colorsByCode={colorsByCode}
         imageExistsBySlug={buildImageExistsMap(materials)}
         layout="materials"
+        priorityCount={2}
       />
     </Container>
   );

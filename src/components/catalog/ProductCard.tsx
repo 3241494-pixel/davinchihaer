@@ -17,9 +17,11 @@ export interface ProductCardProps {
   colorsByCode: Map<string, HairColor>;
   /** Посчитано на сервере (fs недоступен клиентским компонентам), см. lib/image-exists. */
   imageExists: boolean;
+  /** Первые карточки на экране: фото грузится сразу, а не лениво (LCP). */
+  priority?: boolean;
 }
 
-export function ProductCard({ product, colorsByCode, imageExists }: ProductCardProps) {
+export function ProductCard({ product, colorsByCode, imageExists, priority }: ProductCardProps) {
   const ru = useTypedMessages();
   const locale = useLocale();
   const range = getPriceRange(product);
@@ -74,6 +76,7 @@ export function ProductCard({ product, colorsByCode, imageExists }: ProductCardP
               alt={pickLocale(image.alt, locale)}
               fill
               sizes="(min-width: 1280px) 22vw, (min-width: 640px) 30vw, 50vw"
+              priority={priority}
               className="object-cover"
             />
             {hoverImage && (

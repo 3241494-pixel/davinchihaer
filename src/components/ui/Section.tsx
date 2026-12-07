@@ -1,6 +1,7 @@
 "use client";
 
-import { forwardRef, useEffect, useRef, useState, type ElementType, type HTMLAttributes } from "react";
+import { forwardRef, useRef, type ElementType, type HTMLAttributes } from "react";
+import { useReveal } from "./use-reveal";
 import { cn } from "./cn";
 import { mergeRefs } from "./merge-refs";
 
@@ -32,33 +33,13 @@ export const Section = forwardRef<HTMLElement, SectionProps>(function Section(
   forwardedRef,
 ) {
   const localRef = useRef<HTMLElement | null>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const node = localRef.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      // threshold 0: блок проявляется, как только его верх входит в экран.
-      // Доля (раньше 0.12) у секций выше экрана в несколько раз не достигалась
-      // до прокрутки, и секция оставалась пустой.
-      { threshold: 0, rootMargin: "0px 0px -8% 0px" },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
+  const revealClass = useReveal(localRef);
 
   return (
     <Comp
       ref={mergeRefs(forwardedRef, localRef)}
       className={cn(
-        "reveal",
-        visible && "is-visible",
+        revealClass,
         spacingClasses[spacing],
         toneClasses[tone],
         className,
