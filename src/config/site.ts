@@ -1,6 +1,8 @@
+import type { Locale } from "@/i18n/routing";
+
 export interface SiteAddress {
-  city: string;
-  country: string;
+  city: Record<Locale, string>;
+  country: Record<Locale, string>;
   /** Улица и дом — TODO_CLIENT, точный адрес не предоставлен. */
   street?: string;
 }
@@ -46,10 +48,16 @@ export const siteConfig: SiteConfig = {
   telegramBotUrl: "https://t.me/svetlana_delyagina",
   instagramUrl: "https://www.instagram.com/da_vinchi.hair/",
   address: {
-    city: "Тбилиси",
-    country: "Грузия",
+    city: { ru: "Тбилиси", en: "Tbilisi", ka: "თბილისი" },
+    country: { ru: "Грузия", en: "Georgia", ka: "საქართველო" },
   },
   // Рабочий номер для заявок (Роман, 2026-10-20).
   whatsappNumber: "+380 63 807 8186",
   showDemoBadge: false,
 };
+
+/** Адрес одной строкой на языке страницы: «улица, город, страна». */
+export function formatSiteAddress(locale: Locale): string {
+  const { street, city, country } = siteConfig.address;
+  return [street, city[locale], country[locale]].filter(Boolean).join(", ");
+}

@@ -3,7 +3,7 @@ import { ContentPageLayout } from "@/components/content/ContentPageLayout";
 import { RetailLeadForm } from "@/components/forms/RetailLeadForm";
 import { IconInstagram, IconTelegram, IconWhatsApp } from "@/components/ui/icons";
 import { buildWhatsAppLink } from "@/lib/messenger";
-import { siteConfig } from "@/config/site";
+import { formatSiteAddress, siteConfig } from "@/config/site";
 import { getTypedMessages } from "@/i18n/get-messages";
 import { setRequestLocale } from "next-intl/server";
 import { buildLanguageAlternates } from "@/i18n/alternates";
@@ -42,8 +42,7 @@ export default async function ContactsPage({ params }: PageProps) {
             <div className="flex flex-col gap-2">
               <h2 className="font-heading text-xl text-ink-strong">{copy.addressHeading}</h2>
               <p className="text-sm text-ink-muted">
-                {siteConfig.address.street && `${siteConfig.address.street}, `}
-                {siteConfig.address.city}, {siteConfig.address.country}
+                {formatSiteAddress(locale)}
               </p>
             </div>
 

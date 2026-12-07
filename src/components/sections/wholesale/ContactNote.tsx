@@ -1,8 +1,11 @@
 import { IconInstagram, IconTelegram } from "@/components/ui/icons";
-import { siteConfig } from "@/config/site";
+import { formatSiteAddress, siteConfig } from "@/config/site";
+import { getLocale } from "next-intl/server";
 import { getTypedMessages } from "@/i18n/get-messages";
+import type { Locale } from "@/i18n/routing";
 
 export async function ContactNote() {
+  const locale = (await getLocale()) as Locale;
   const ru = await getTypedMessages();
   return (
     <div className="flex flex-col gap-4 rounded-base border border-border bg-surface p-6">
@@ -28,8 +31,7 @@ export async function ContactNote() {
           Instagram
         </a>
         <p className="text-sm text-ink-muted">
-          {siteConfig.address.street && `${siteConfig.address.street}, `}
-          {siteConfig.address.city}, {siteConfig.address.country}
+          {formatSiteAddress(locale)}
         </p>
       </div>
     </div>

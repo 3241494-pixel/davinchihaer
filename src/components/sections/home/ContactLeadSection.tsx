@@ -1,8 +1,11 @@
 import { RetailLeadForm } from "@/components/forms/RetailLeadForm";
-import { siteConfig } from "@/config/site";
+import { formatSiteAddress, siteConfig } from "@/config/site";
+import { getLocale } from "next-intl/server";
 import { getTypedMessages } from "@/i18n/get-messages";
+import type { Locale } from "@/i18n/routing";
 
 export async function ContactLeadSection() {
+  const locale = (await getLocale()) as Locale;
   const ru = await getTypedMessages();
   return (
     <div id="lead-form" className="grid scroll-mt-24 gap-10 lg:grid-cols-2 lg:gap-16">
@@ -15,8 +18,7 @@ export async function ContactLeadSection() {
       <div className="flex flex-col gap-3 rounded-base border border-border bg-surface p-6">
         <h3 className="font-heading text-xl text-ink-strong">{ru.home.contact.addressHeading}</h3>
         <p className="text-sm text-ink-muted">
-          {siteConfig.address.street && `${siteConfig.address.street}, `}
-          {siteConfig.address.city}, {siteConfig.address.country}
+          {formatSiteAddress(locale)}
         </p>
         <a
           href={siteConfig.instagramUrl}
