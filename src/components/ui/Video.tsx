@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { preload } from "react-dom";
 import { IMAGES } from "@/content/images";
 import { VIDEOS, type VideoKey } from "@/content/videos";
 import { cn } from "./cn";
@@ -25,6 +26,8 @@ export function Video({ name, label, className, priority, aspectClass = "aspect-
   const ref = useRef<HTMLVideoElement>(null);
   const entry = VIDEOS[name];
   const poster = IMAGES[entry.poster].path;
+  // Для hero постер — самый крупный элемент первого экрана: грузим его первым.
+  if (priority) preload(poster, { as: "image", fetchPriority: "high" });
 
   useEffect(() => {
     const video = ref.current;

@@ -61,6 +61,7 @@ export async function Hero() {
           <Video
             name="heroLoop1"
             label={copy.imageAlt}
+            priority
             aspectClass=""
             className="absolute inset-0 size-full bg-ink"
           />

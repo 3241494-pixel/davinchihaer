@@ -12,6 +12,8 @@ export interface ProductGridProps {
   layout?: "hair" | "materials";
   /** Дополнительная плитка внутри сетки (подсказка с подбором) и её позиция. */
   insert?: { node: ReactNode; index: number };
+  /** Сколько первых карточек грузить без lazy: только для сетки в первом экране. */
+  priorityCount?: number;
 }
 
 const LAYOUT_CLASSES = {
@@ -28,6 +30,7 @@ export function ProductGrid({
   imageExistsBySlug,
   layout = "hair",
   insert,
+  priorityCount = 0,
 }: ProductGridProps) {
   const cards = products.map((product, index) => (
     <Reveal
@@ -39,6 +42,7 @@ export function ProductGrid({
         product={product}
         colorsByCode={colorsByCode}
         imageExists={imageExistsBySlug.get(product.slug) ?? false}
+        priority={index < priorityCount}
       />
     </Reveal>
   ));

@@ -42,38 +42,29 @@ export interface CatalogViewProps {
  */
 export function CatalogView(props: CatalogViewProps) {
   return (
-    <Suspense fallback={<CatalogViewFallback {...props} />}>
-      <CatalogViewInner {...props} />
+    // До гидратации (и в статическом HTML) — выдача без фильтров: та же
+    // разметка с настоящими карточками и фото, а не скелетоны. Так первая
+    // отрисовка и LCP не ждут JavaScript.
+    <Suspense fallback={<CatalogViewContent {...props} raw={{}} />}>
+      <CatalogViewWithSearchParams {...props} />
     </Suspense>
   );
 }
 
-function CatalogViewFallback({ products }: CatalogViewProps) {
-  return (
-    <Container className="pb-16">
-      <CategoryIntro section="hair" />
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-6 xl:grid-cols-4">
-        {products.slice(0, 12).map((product) => (
-          <div
-            key={product.slug}
-            className="aspect-[3/4] animate-pulse rounded-base bg-surface-alt"
-          />
-        ))}
-      </div>
-    </Container>
-  );
+function CatalogViewWithSearchParams(props: CatalogViewProps) {
+  const rawSearchParams = useSearchParams();
+  return <CatalogViewContent {...props} raw={Object.fromEntries(rawSearchParams.entries())} />;
 }
 
-function CatalogViewInner({
+function CatalogViewContent({
   pathname,
   products,
   colors,
   weightRange,
   imageExistsBySlug,
-}: CatalogViewProps) {
+  raw,
+}: CatalogViewProps & { raw: Record<string, string> }) {
   const ru = useTypedMessages();
-  const rawSearchParams = useSearchParams();
-  const raw = Object.fromEntries(rawSearchParams.entries());
 
   const { filters, limit } = parseCatalogSearchParams(raw);
   const editableFilters: EditableFilters = filters;
@@ -122,6 +113,7 @@ function CatalogViewInner({
           {visible.length > 0 ? (
             <>
               <ProductGrid
+                priorityCount={2}
                 products={visible}
                 colorsByCode={colorsByCode}
                 imageExistsBySlug={imageExistsBySlug}
