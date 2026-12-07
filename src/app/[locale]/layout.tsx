@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { Analytics } from "@/components/analytics/Analytics";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -94,6 +95,7 @@ export default async function LocaleLayout({
           <main id="main-content">{children}</main>
           <Footer />
           <TelegramFloatingButton />
+          <Analytics />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -8,6 +8,7 @@ import { filterHair } from "@/lib/content/filter-logic";
 import { buildCatalogHref, emptyEditableFilters, type EditableFilters } from "@/lib/catalog/search-params";
 import { useTypedMessages } from "@/i18n/use-messages";
 import { formatMessage } from "@/lib/format-message";
+import { track } from "@/lib/analytics";
 import { FilterControls } from "./FilterControls";
 import type { HairColor, HairProduct, WeightRange } from "@/lib/content/types";
 
@@ -79,6 +80,7 @@ export function FiltersMobile({ pathname, filters, colors, products, weightRange
 
   function apply() {
     router.push(buildCatalogHref(pathname, pending), { scroll: false });
+    track("filter_apply", { catalog: pathname });
     setOpen(false);
   }
 
