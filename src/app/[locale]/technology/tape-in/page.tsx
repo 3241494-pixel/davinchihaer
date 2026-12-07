@@ -32,7 +32,7 @@ export async function generateMetadata({
   const ru = await getTypedMessages();
   return {
     alternates: buildLanguageAlternates("/technology/tape-in", locale),
-    title: `${ru.pages.technology.tapeIn.title} | Da Vinchi Hair`,
+    title: `${ru.pages.technology.tapeIn.title}`,
     description: ru.pages.technology.tapeIn.description,
   };
 }

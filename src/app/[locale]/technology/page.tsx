@@ -21,7 +21,7 @@ export async function generateMetadata({
   const ru = await getTypedMessages();
   return {
     alternates: buildLanguageAlternates("/technology", locale),
-    title: `${ru.pages.technology.hub.title} | Da Vinchi Hair`,
+    title: `${ru.pages.technology.hub.title}`,
     description: ru.pages.technology.hub.description,
   };
 }

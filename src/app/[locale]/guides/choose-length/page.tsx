@@ -17,7 +17,7 @@ export async function generateMetadata({
   const ru = await getTypedMessages();
   return {
     alternates: buildLanguageAlternates("/guides/choose-length", locale),
-    title: `${ru.pages.guides.chooseLength.title} | Da Vinchi Hair`,
+    title: `${ru.pages.guides.chooseLength.title}`,
     description: ru.pages.guides.chooseLength.description,
   };
 }

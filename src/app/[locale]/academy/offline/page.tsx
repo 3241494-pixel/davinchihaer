@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const ru = await getTypedMessages();
   return {
   alternates: buildLanguageAlternates("/academy/offline", locale),
-  title: `${ru.academy.offline.title} | Da Vinchi Hair`,
+  title: `${ru.academy.offline.title}`,
   description: ru.academy.offline.description,
 };
 }
