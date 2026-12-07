@@ -74,7 +74,7 @@ export const ColorSwatch = forwardRef<HTMLButtonElement, ColorSwatchProps>(
           {swatchImage && (
             <Image
               src={swatchImage}
-              alt=""
+              alt={label ? `${code} · ${label}` : code}
               fill
               sizes="48px"
               className="object-cover"

@@ -17,6 +17,7 @@
   },
   "header": {
     "logoAlt": "Da Vinchi Hair — home",
+    "logoImageAlt": "Da Vinchi Hair logo",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "mobileMenuLabel": "Mobile menu",
@@ -1135,7 +1136,8 @@
     "telegram": "Message us on Telegram"
   },
   "meta": {
-    "siteDescription": "Hair and systems for Tape-In tape extensions",
-    "shareDescription": "Hair and systems for Tape-In tape extensions. Tbilisi, worldwide delivery."
+    "siteDescription": "Tape-In hair extensions in Tbilisi: Slavic and Asian hair, materials, wholesale for stylists and training. Shade and length matching, worldwide delivery.",
+    "shareDescription": "Hair and systems for Tape-In tape extensions. Tbilisi, worldwide delivery.",
+    "homeTitle": "Tape-In Hair Extensions in Tbilisi — Da Vinchi Hair"
   }
 }
