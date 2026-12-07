@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { ContentPageLayout } from "@/components/content/ContentPageLayout";
-import { Badge } from "@/components/ui/Badge";
 import { TrainingLeadForm } from "@/components/forms/TrainingLeadForm";
 import { getTypedMessages } from "@/i18n/get-messages";
 import { setRequestLocale } from "next-intl/server";
@@ -45,7 +44,7 @@ export default async function AcademyOnlinePage({ params }: PageProps) {
                   className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2"
                 >
                   <span className="text-ink">{item.module}</span>
-                  <span className="text-sm text-ink-muted">{item.duration}</span>
+                  {item.duration && <span className="text-sm text-ink-muted">{item.duration}</span>}
                 </li>
               ))}
             </ul>
@@ -85,9 +84,7 @@ export default async function AcademyOnlinePage({ params }: PageProps) {
 
           <div className="flex flex-col gap-2">
             <h2 className="font-heading text-2xl text-ink-strong">{copy.priceHeading}</h2>
-            <Badge variant="outline" tone="danger" className="self-start">
-              {copy.priceValue}
-            </Badge>
+            <p className="font-medium text-ink-strong">{copy.priceValue}</p>
           </div>
 
           <div id="lead-form" className="flex scroll-mt-24 flex-col gap-4">

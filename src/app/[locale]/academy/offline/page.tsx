@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { ContentPageLayout } from "@/components/content/ContentPageLayout";
-import { Badge } from "@/components/ui/Badge";
 import { TrainingLeadForm } from "@/components/forms/TrainingLeadForm";
 import { BeforeAfterLightbox as PhotoLightbox } from "@/components/sections/home/BeforeAfterLightbox";
-import { siteConfig } from "@/config/site";
+import { formatSiteAddress } from "@/config/site";
 import { publicImageExists } from "@/lib/image-exists";
 import { getTypedMessages } from "@/i18n/get-messages";
 import { setRequestLocale } from "next-intl/server";
@@ -71,8 +70,7 @@ export default async function AcademyOfflinePage({ params }: PageProps) {
           <div className="flex flex-col gap-2">
             <h2 className="font-heading text-2xl text-ink-strong">{copy.addressHeading}</h2>
             <p className="text-sm text-ink-muted">
-              {siteConfig.address.street && `${siteConfig.address.street}, `}
-              {siteConfig.address.city}, {siteConfig.address.country}
+              {formatSiteAddress(locale)}
             </p>
             <p className="text-xs text-ink-muted">{copy.addressTodo}</p>
           </div>
@@ -83,11 +81,7 @@ export default async function AcademyOfflinePage({ params }: PageProps) {
               {copy.included.map((item) => (
                 <div key={item.label} className="flex flex-col gap-1">
                   <dt className="text-sm text-ink-muted">{item.label}</dt>
-                  <dd>
-                    <Badge variant="outline" tone="danger">
-                      {item.value}
-                    </Badge>
-                  </dd>
+                  <dd className="font-medium text-ink-strong">{item.value}</dd>
                 </div>
               ))}
             </dl>
@@ -100,16 +94,16 @@ export default async function AcademyOfflinePage({ params }: PageProps) {
 
           <div className="flex flex-col gap-2">
             <h2 className="font-heading text-2xl text-ink-strong">{copy.priceHeading}</h2>
-            <Badge variant="outline" tone="danger" className="self-start">
-              {copy.priceValue}
-            </Badge>
+            <p className="font-medium text-ink-strong">{copy.priceValue}</p>
           </div>
 
-          <div className="flex flex-col gap-4">
-            <h2 className="font-heading text-2xl text-ink-strong">{copy.photosHeading}</h2>
-            <PhotoLightbox images={photos} />
-            <p className="text-xs text-ink-muted">{copy.photosNote}</p>
-          </div>
+          {photos.some((photo) => photo.exists) && (
+            <div className="flex flex-col gap-4">
+              <h2 className="font-heading text-2xl text-ink-strong">{copy.photosHeading}</h2>
+              <PhotoLightbox images={photos} />
+              {copy.photosNote && <p className="text-xs text-ink-muted">{copy.photosNote}</p>}
+            </div>
+          )}
 
           <div id="lead-form" className="flex scroll-mt-24 flex-col gap-4">
             <h2 className="font-heading text-2xl text-ink-strong">{copy.formHeading}</h2>
