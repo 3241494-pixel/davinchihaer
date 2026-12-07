@@ -59,13 +59,31 @@ const loaders: Record<string, () => Promise<PageMdxModule>> = {
   delivery: () => import("../../../content/pages/delivery.mdx"),
   privacy: () => import("../../../content/pages/privacy.mdx"),
   terms: () => import("../../../content/pages/terms.mdx"),
+  "en/delivery": () =>
+    import("../../../content/pages/en/delivery.mdx"),
+  "en/privacy": () =>
+    import("../../../content/pages/en/privacy.mdx"),
+  "en/terms": () =>
+    import("../../../content/pages/en/terms.mdx"),
+  "en/technology/ring-star": () =>
+    import("../../../content/pages/en/technology/ring-star.mdx"),
+  "en/guides/color-match": () =>
+    import("../../../content/pages/en/guides/color-match.mdx"),
+  "ka/delivery": () =>
+    import("../../../content/pages/ka/delivery.mdx"),
+  "ka/privacy": () =>
+    import("../../../content/pages/ka/privacy.mdx"),
+  "ka/terms": () =>
+    import("../../../content/pages/ka/terms.mdx"),
+  "ka/technology/ring-star": () =>
+    import("../../../content/pages/ka/technology/ring-star.mdx"),
+  "ka/guides/color-match": () =>
+    import("../../../content/pages/ka/guides/color-match.mdx"),
 };
 
 /**
  * Ключи без префикса — ru-контент. Перевод страницы регистрируется под ключом
- * `${locale}/${slug}` (переведены about, care, technology/* кроме ring-star,
- * guides/choose-length и guides/self-correction); для остальных страниц
- * используется фолбэк на ru.
+ * `${locale}/${slug}`; для страниц без перевода используется фолбэк на ru.
  */
 export async function getPageContent(
   slug: string,

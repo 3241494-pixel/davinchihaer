@@ -30,7 +30,7 @@ export default async function DeliveryPage({ params }: PageProps) {
     <ContentPageLayout
       title={copy.title}
       breadcrumbs={[{ label: copy.title }]}
-      after={<p className="text-sm text-ink-muted">{copy.todo}</p>}
+      after={copy.todo ? <p className="text-sm text-ink-muted">{copy.todo}</p> : undefined}
     >
       {Content && <Content />}
     </ContentPageLayout>

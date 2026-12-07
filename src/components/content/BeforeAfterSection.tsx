@@ -118,6 +118,7 @@ export async function BeforeAfterSection({
                 locale={locale}
                 leadLabel={ru.ctaBand.primary}
                 telegramLabel={ru.ctaBand.telegram}
+            whatsappLabel={ru.header.whatsappLink}
               />
             </div>
             <Link

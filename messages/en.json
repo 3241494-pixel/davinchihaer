@@ -24,7 +24,8 @@
     "telegramLink": "Message us on Telegram",
     "allCatalogLink": "Whole catalog",
     "announcement": "Worldwide delivery · Tbilisi",
-    "whatsappLink": "Message us on WhatsApp"
+    "whatsappLink": "Message us on WhatsApp",
+    "phoneLink": "Call us"
   },
   "languageSwitcher": {
     "label": "Language",
@@ -55,7 +56,8 @@
       "privacy": "Privacy Policy",
       "terms": "Terms of Use"
     },
-    "copyright": "© {year} Da Vinchi Hair. All rights reserved."
+    "copyright": "© {year} Da Vinchi Hair. All rights reserved.",
+    "owner": "Individual entrepreneur {name} (Georgia), ID number {id}"
   },
   "telegramFloating": {
     "label": "Message us on Telegram"
@@ -200,7 +202,7 @@
       "compatibleWith": "Works with"
     },
     "careLink": "More on hair care",
-    "deliveryTodo": "TODO_CLIENT: delivery and payment terms not provided by the client (brief, section 11, \"Blocks launch\").",
+    "deliveryTodo": "We will confirm delivery time, cost and payment method in reply to your request.",
     "related": "Related products",
     "leadFormPlaceholder": {
       "title": "Request a colour/length match"
@@ -368,7 +370,7 @@
       "pairLabel": "Work {index}",
       "placeholderBefore": "“Before” photo",
       "placeholderAfter": "“After” photo",
-      "placeholderNote": "TODO_CLIENT: real before and after photo pairs go here — same angle, same light, portrait framing.",
+      "placeholderNote": "Before and after photos are coming soon.",
       "galleryLink": "See all work"
     },
     "banners": {
@@ -523,6 +525,7 @@
         "photoCalloutTitle": "Send a photo in daylight",
         "photoCalloutText": "Photograph your hair at the roots and along its length in natural daylight, without flash or filters — artificial light and phone cameras distort colour. Send the photo on Telegram, and we'll help match the closest option from the palette.",
         "photoCalloutCta": "Send a photo on Telegram",
+        "photoCalloutCtaWhatsapp": "Send a photo on WhatsApp",
         "paletteHeading": "Colour palette"
       },
       "chooseLength": {
@@ -626,7 +629,7 @@
     },
     "delivery": {
       "title": "Delivery & payment",
-      "todo": "TODO_CLIENT: delivery terms (Tbilisi, regions of Georgia, international) and payment methods have not been provided by the client — this blocks the launch (brief, section 11, \"Blocks launch\")."
+      "todo": ""
     },
     "faqPage": {
       "title": "FAQ",
@@ -670,11 +673,11 @@
             },
             {
               "question": "What's the minimum wholesale order?",
-              "answer": "TODO_CLIENT: minimum order and discount tiers have not been provided by the client."
+              "answer": "We will share the details in reply to your request — message us on Telegram or WhatsApp."
             },
             {
               "question": "Do you need a contract to work together?",
-              "answer": "TODO_CLIENT: documentation requirements for working with stylists and salons have not been provided by the client."
+              "answer": "We will share the details in reply to your request — message us on Telegram or WhatsApp."
             }
           ]
         },
@@ -687,11 +690,11 @@
             },
             {
               "question": "Is a certificate issued?",
-              "answer": "TODO_CLIENT: certificate terms have not been provided by the client."
+              "answer": "We will share the details in reply to your request — message us on Telegram or WhatsApp."
             },
             {
               "question": "How much does the training cost?",
-              "answer": "TODO_CLIENT: online and in-person pricing has not been provided by the client."
+              "answer": "We will share the details in reply to your request — message us on Telegram or WhatsApp."
             },
             {
               "question": "How do I sign up for the in-person course?",
@@ -704,11 +707,11 @@
           "items": [
             {
               "question": "Where do you deliver to?",
-              "answer": "TODO_CLIENT: delivery terms (Tbilisi, regions of Georgia, international) have not been provided by the client."
+              "answer": "We will share the details in reply to your request — message us on Telegram or WhatsApp."
             },
             {
               "question": "What payment methods are available?",
-              "answer": "TODO_CLIENT: payment methods (transfer, cash, bank) have not been provided by the client."
+              "answer": "We will share the details in reply to your request — message us on Telegram or WhatsApp."
             }
           ]
         }
@@ -719,12 +722,12 @@
       "description": "Reach us on Telegram or send an inquiry — we reply within a few hours during business hours (Tbilisi, GMT+4).",
       "addressHeading": "Address",
       "mapHeading": "Find us",
-      "mapTodo": "TODO_CLIENT: the exact address and map pin will be added once confirmed by the client (currently showing central Tbilisi).",
+      "mapTodo": "We will share the exact address when you book.",
       "socialHeading": "Messengers & social media",
       "formHeading": "Send an inquiry"
     },
     "legal": {
-      "disclaimer": "TODO_CLIENT: the legal text below is a draft structure and requires legal review before publication.",
+      "disclaimer": "",
       "privacy": {
         "title": "Privacy Policy"
       },
@@ -745,23 +748,23 @@
       "items": [
         {
           "title": "Minimum order",
-          "value": "TODO_CLIENT"
+          "value": "On request"
         },
         {
           "title": "Volume discount tiers",
-          "value": "TODO_CLIENT"
+          "value": "On request"
         },
         {
           "title": "Delivery times",
-          "value": "TODO_CLIENT"
+          "value": "On request"
         },
         {
           "title": "Stylist support",
-          "value": "TODO_CLIENT"
+          "value": "On request"
         },
         {
           "title": "Training",
-          "value": "TODO_CLIENT"
+          "value": "On request"
         }
       ],
       "disclaimer": "Wholesale prices aren't published on the site — specific terms and pricing are sent in response to your inquiry."
@@ -822,27 +825,27 @@
       "items": [
         {
           "question": "What documents do you provide with a shipment?",
-          "answer": "TODO_CLIENT: the list of accompanying documents has not been provided by the client."
+          "answer": "We will share the details in reply to your request — message us on Telegram or WhatsApp."
         },
         {
           "question": "Can a batch be returned or exchanged?",
-          "answer": "TODO_CLIENT: return and exchange terms for wholesale orders have not been provided by the client."
+          "answer": "We will share the details in reply to your request — message us on Telegram or WhatsApp."
         },
         {
           "question": "What are the delivery times?",
-          "answer": "TODO_CLIENT: delivery times have not been provided by the client."
+          "answer": "We will share the details in reply to your request — message us on Telegram or WhatsApp."
         },
         {
           "question": "What's the minimum batch for a first order?",
-          "answer": "TODO_CLIENT: the minimum first-order volume has not been provided by the client."
+          "answer": "We will share the details in reply to your request — message us on Telegram or WhatsApp."
         },
         {
           "question": "Do you work with regions of Georgia outside Tbilisi?",
-          "answer": "TODO_CLIENT: delivery terms for regions of Georgia have not been provided by the client."
+          "answer": "We will share the details in reply to your request — message us on Telegram or WhatsApp."
         },
         {
           "question": "Can you deliver outside Georgia?",
-          "answer": "TODO_CLIENT: international delivery terms have not been provided by the client."
+          "answer": "We will share the details in reply to your request — message us on Telegram or WhatsApp."
         }
       ]
     },
@@ -882,13 +885,13 @@
         "rows": [
           {
             "feature": "Price",
-            "online": "TODO_CLIENT",
-            "offline": "TODO_CLIENT"
+            "online": "On request",
+            "offline": "On request"
           },
           {
             "feature": "Duration",
-            "online": "TODO_CLIENT",
-            "offline": "TODO_CLIENT"
+            "online": "On request",
+            "offline": "On request"
           },
           {
             "feature": "Class format",
@@ -897,28 +900,28 @@
           },
           {
             "feature": "Feedback from the instructor",
-            "online": "TODO_CLIENT",
-            "offline": "TODO_CLIENT"
+            "online": "On request",
+            "offline": "On request"
           },
           {
             "feature": "Hands-on practice on a model",
             "online": "No",
-            "offline": "TODO_CLIENT"
+            "offline": "On request"
           },
           {
             "feature": "Materials included",
-            "online": "TODO_CLIENT",
-            "offline": "TODO_CLIENT"
+            "online": "On request",
+            "offline": "On request"
           },
           {
             "feature": "Certificate",
-            "online": "TODO_CLIENT",
-            "offline": "TODO_CLIENT"
+            "online": "On request",
+            "offline": "On request"
           },
           {
             "feature": "Where it takes place",
             "online": "Online, access via link",
-            "offline": "Tbilisi, TODO_CLIENT (exact address)"
+            "offline": "Tbilisi"
           }
         ]
       },
@@ -942,21 +945,8 @@
         }
       ],
       "reviewsHeading": "Student reviews",
-      "reviewsTodo": "TODO_CLIENT: real student reviews (with names and publication consent) will be provided by the client — placeholders shown below.",
-      "reviews": [
-        {
-          "name": "TODO_CLIENT",
-          "text": "TODO_CLIENT: review text not provided by the client."
-        },
-        {
-          "name": "TODO_CLIENT",
-          "text": "TODO_CLIENT: review text not provided by the client."
-        },
-        {
-          "name": "TODO_CLIENT",
-          "text": "TODO_CLIENT: review text not provided by the client."
-        }
-      ],
+      "reviewsTodo": "",
+      "reviews": [],
       "transitions": {
         "online": {
           "title": "Online video course",
@@ -975,7 +965,7 @@
       "faq": [
         {
           "question": "Is a certificate issued?",
-          "answer": "TODO_CLIENT: certificate issuance terms have not been provided by the client."
+          "answer": "We will share the details in reply to your request — message us on Telegram or WhatsApp."
         },
         {
           "question": "Do I need experience to start training?",
@@ -987,7 +977,7 @@
         },
         {
           "question": "Can I take the online course and then come to the in-person one?",
-          "answer": "TODO_CLIENT: terms for switching between formats have not been provided by the client."
+          "answer": "We will share the details in reply to your request — message us on Telegram or WhatsApp."
         },
         {
           "question": "What if I already wear extensions and just want to learn correction?",
@@ -1002,29 +992,28 @@
       "program": [
         {
           "module": "Module 1. Fundamentals of the technology",
-          "duration": "TODO_CLIENT"
+          "duration": ""
         },
         {
           "module": "Module 2. Matching length and shade",
-          "duration": "TODO_CLIENT"
+          "duration": ""
         },
         {
           "module": "Module 3. Installing the system",
-          "duration": "TODO_CLIENT"
+          "duration": ""
         },
         {
           "module": "Module 4. Root imitation 1.0 and 2.0",
-          "duration": "TODO_CLIENT"
+          "duration": ""
         },
         {
           "module": "Module 5. Correction and reinstallation",
-          "duration": "TODO_CLIENT"
+          "duration": ""
         }
       ],
       "requirementsHeading": "What you need to complete it",
       "requirements": [
-        "A stable internet connection to watch the videos",
-        "TODO_CLIENT: the exact list of practice materials (for a training strand) will be provided by the client"
+        "A stable internet connection to watch the videos"
       ],
       "processHeading": "How enrolment works",
       "processSteps": [
@@ -1045,11 +1034,11 @@
           "description": "Once payment is confirmed, we send a link to access the lessons."
         }
       ],
-      "accessNote": "Access is granted manually after payment is confirmed — not automatically. TODO_CLIENT: how long access to the lessons lasts has not been provided by the client.",
+      "accessNote": "Access is granted manually after payment is confirmed — not automatically.",
       "supportHeading": "Support after the course",
-      "supportText": "TODO_CLIENT: terms of support after completing the course (questions, feedback) have not been provided by the client.",
+      "supportText": "We will explain post-course support in reply to your request.",
       "priceHeading": "Price",
-      "priceValue": "TODO_CLIENT",
+      "priceValue": "On request",
       "formHeading": "Sign up for the online course"
     },
     "offline": {
@@ -1059,51 +1048,51 @@
       "program": [
         {
           "day": "Day 1",
-          "description": "TODO_CLIENT: the first day's program has not been provided by the client."
+          "description": "Day schedule available on request."
         },
         {
           "day": "Day 2",
-          "description": "TODO_CLIENT: the second day's program has not been provided by the client."
+          "description": "Day schedule available on request."
         },
         {
           "day": "Day 3",
-          "description": "TODO_CLIENT: the third day's program has not been provided by the client."
+          "description": "Day schedule available on request."
         }
       ],
       "detailsHeading": "Format",
       "details": [
         {
           "label": "Duration",
-          "value": "TODO_CLIENT"
+          "value": "On request"
         },
         {
           "label": "Group size",
-          "value": "TODO_CLIENT"
+          "value": "On request"
         }
       ],
       "addressHeading": "Address & directions",
-      "addressTodo": "TODO_CLIENT: the exact address of the training space and directions will be provided by the client.",
+      "addressTodo": "We will send the exact address and directions after you book.",
       "includedHeading": "What's included",
       "included": [
         {
           "label": "Practice materials",
-          "value": "TODO_CLIENT"
+          "value": "On request"
         },
         {
           "label": "Hands-on practice on a model",
-          "value": "TODO_CLIENT"
+          "value": "On request"
         },
         {
           "label": "Coffee break",
-          "value": "TODO_CLIENT"
+          "value": "On request"
         }
       ],
       "scheduleHeading": "Upcoming dates",
       "scheduleValue": "By appointment — check current dates when you send an inquiry.",
       "priceHeading": "Price",
-      "priceValue": "TODO_CLIENT",
+      "priceValue": "On request",
       "photosHeading": "Photos from classes",
-      "photosNote": "TODO_CLIENT: photos from classes will be added after the photoshoot.",
+      "photosNote": "",
       "formHeading": "Sign up for in-person training"
     }
   },

@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
 import { getTypedMessages } from "@/i18n/get-messages";
 
@@ -11,9 +10,7 @@ export async function Terms() {
         {ru.wholesale.terms.items.map((item) => (
           <Card key={item.title} className="flex flex-col gap-2">
             <span className="text-sm font-medium text-ink-strong">{item.title}</span>
-            <Badge variant="outline" tone="danger" className="self-start">
-              {item.value}
-            </Badge>
+            <span className="text-sm text-ink-muted">{item.value}</span>
           </Card>
         ))}
       </div>

@@ -3,7 +3,8 @@
 import { Link } from "@/i18n/navigation";
 import { useEffect, useState } from "react";
 import { cn } from "@/components/ui/cn";
-import { IconMenu, IconTelegram } from "@/components/ui/icons";
+import { IconMenu, IconTelegram, IconWhatsApp } from "@/components/ui/icons";
+import { buildWhatsAppLink } from "@/lib/messenger";
 import { useTypedMessages } from "@/i18n/use-messages";
 import { siteConfig } from "@/config/site";
 import { Logo } from "./Logo";
@@ -20,6 +21,7 @@ export interface HeaderClientProps {
 
 export function HeaderClient({ categories }: HeaderClientProps) {
   const ru = useTypedMessages();
+  const whatsappHref = buildWhatsAppLink();
   const navItems = getNavItems(ru);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -52,7 +54,7 @@ export function HeaderClient({ categories }: HeaderClientProps) {
         <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between gap-4 px-4 md:px-8">
           <Logo />
 
-          <nav className="hidden items-center gap-6 md:flex">
+          <nav className="hidden items-center gap-5 whitespace-nowrap xl:flex">
             <CatalogMenu categories={categories} />
             {navItems.map((item) => (
               <Link
@@ -69,7 +71,7 @@ export function HeaderClient({ categories }: HeaderClientProps) {
           </nav>
 
           <div className="flex items-center gap-3">
-            <div className="hidden md:block">
+            <div className="hidden xl:block">
               <LanguageSwitcher />
             </div>
             <a
@@ -78,12 +80,26 @@ export function HeaderClient({ categories }: HeaderClientProps) {
               rel="noopener noreferrer"
               aria-label={ru.header.telegramLink}
               className={cn(
-                "hidden size-9 items-center justify-center rounded-base text-ink transition-colors duration-200 hover:bg-surface md:inline-flex",
+                "hidden size-9 items-center justify-center rounded-base text-ink transition-colors duration-200 hover:bg-surface xl:inline-flex",
                 "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-strong",
               )}
             >
               <IconTelegram className="size-5" />
             </a>
+            {whatsappHref && (
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={ru.header.whatsappLink}
+                className={cn(
+                  "hidden size-9 items-center justify-center rounded-base text-ink transition-colors duration-200 hover:bg-surface xl:inline-flex",
+                  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-strong",
+                )}
+              >
+                <IconWhatsApp className="size-5" />
+              </a>
+            )}
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
@@ -91,7 +107,7 @@ export function HeaderClient({ categories }: HeaderClientProps) {
               aria-haspopup="dialog"
               aria-expanded={mobileOpen}
               className={cn(
-                "inline-flex size-9 items-center justify-center rounded-base text-ink transition-colors duration-200 hover:bg-surface md:hidden",
+                "inline-flex size-9 items-center justify-center rounded-base text-ink transition-colors duration-200 hover:bg-surface xl:hidden",
                 "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-strong",
               )}
             >
@@ -106,6 +122,7 @@ export function HeaderClient({ categories }: HeaderClientProps) {
         onClose={() => setMobileOpen(false)}
         categories={categories}
         telegramHref={siteConfig.telegramBotUrl}
+        whatsappHref={whatsappHref}
       />
     </>
   );

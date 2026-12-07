@@ -62,8 +62,12 @@ export function buildTelegramLink(options: MessengerMessageOptions = {}): string
 
 /** null — WhatsApp не настроен (siteConfig.whatsappNumber отсутствует). */
 export function buildWhatsAppLink(options: MessengerMessageOptions = {}): string | null {
+  return buildWhatsAppLinkWithText(buildMessengerText(options));
+}
+
+/** Ссылка wa.me с готовым текстом; null — WhatsApp не настроен. */
+export function buildWhatsAppLinkWithText(text: string): string | null {
   if (!siteConfig.whatsappNumber) return null;
   const digits = siteConfig.whatsappNumber.replace(/\D/g, "");
-  const text = buildMessengerText(options);
   return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
 }

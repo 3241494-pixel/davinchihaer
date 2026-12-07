@@ -50,11 +50,13 @@ export default async function AcademyHubPage({ params }: PageProps) {
         </Container>
       </Section>
 
-      <Section tone="surface">
-        <Container>
-          <Reviews />
-        </Container>
-      </Section>
+      {ru.academy.hub.reviews.length > 0 && (
+        <Section tone="surface">
+          <Container>
+            <Reviews />
+          </Container>
+        </Section>
+      )}
 
       <Section tone="bg">
         <Container>

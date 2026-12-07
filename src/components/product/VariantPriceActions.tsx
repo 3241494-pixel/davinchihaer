@@ -5,7 +5,8 @@ import { useLocale } from "next-intl";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Price } from "@/components/ui/Price";
-import { IconTelegram } from "@/components/ui/icons";
+import { IconTelegram, IconWhatsApp } from "@/components/ui/icons";
+import { buildWhatsAppLinkWithText } from "@/lib/messenger";
 import { formatMessage } from "@/lib/format-message";
 import { formatPrice } from "@/lib/format-price";
 import { siteConfig } from "@/config/site";
@@ -43,6 +44,7 @@ export function VariantPriceActions() {
     telegramMessage = formatMessage(ru.product.telegramMessageMaterial, { title });
   }
   const telegramHref = `${siteConfig.telegramBotUrl}?text=${encodeURIComponent(telegramMessage)}`;
+  const whatsappHref = buildWhatsAppLinkWithText(telegramMessage);
   const oldPrice = "oldPrice" in selectedVariant ? selectedVariant.oldPrice : undefined;
 
   return (
@@ -70,7 +72,7 @@ export function VariantPriceActions() {
         </p>
       )}
 
-      <div className="flex flex-col gap-3 sm:flex-row">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <Button asChild variant="primary" size="lg" className="sm:flex-1">
           <a href="#lead-form" onClick={handleLeadFormClick}>
             {ru.product.cta.leadForm}
@@ -82,6 +84,14 @@ export function VariantPriceActions() {
             {ru.product.cta.telegram}
           </a>
         </Button>
+        {whatsappHref && (
+          <Button asChild variant="secondary" size="lg" className="sm:flex-1">
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
+              <IconWhatsApp className="size-5" />
+              {ru.header.whatsappLink}
+            </a>
+          </Button>
+        )}
       </div>
     </div>
   );

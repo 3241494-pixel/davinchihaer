@@ -3,7 +3,8 @@
 import { Link } from "@/i18n/navigation";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/components/ui/cn";
-import { IconChevronDown, IconClose, IconTelegram } from "@/components/ui/icons";
+import { phoneHref, siteConfig } from "@/config/site";
+import { IconChevronDown, IconClose, IconPhone, IconTelegram, IconWhatsApp } from "@/components/ui/icons";
 import { useTypedMessages } from "@/i18n/use-messages";
 import { getNavItems } from "./nav-items";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -17,11 +18,13 @@ export interface MobileMenuProps {
   onClose: () => void;
   categories: CategoryLink[];
   telegramHref: string;
+  whatsappHref: string | null;
 }
 
-export function MobileMenu({ open, onClose, categories, telegramHref }: MobileMenuProps) {
+export function MobileMenu({ open, onClose, categories, telegramHref, whatsappHref }: MobileMenuProps) {
   const ru = useTypedMessages();
   const navItems = getNavItems(ru);
+  const telHref = phoneHref();
   const panelRef = useRef<HTMLDivElement>(null);
   const [catalogOpen, setCatalogOpen] = useState(false);
 
@@ -74,7 +77,7 @@ export function MobileMenu({ open, onClose, categories, telegramHref }: MobileMe
       aria-modal="true"
       aria-label={ru.header.mobileMenuLabel}
       tabIndex={-1}
-      className="animate-fade-in fixed inset-0 z-50 flex flex-col overflow-y-auto bg-bg focus:outline-none md:hidden"
+      className="animate-fade-in fixed inset-0 z-50 flex flex-col overflow-y-auto bg-bg focus:outline-none xl:hidden"
     >
       <div className="flex items-center justify-between border-b border-border px-4 py-4">
         <span className="font-heading text-xl text-ink-strong">Da Vinchi Hair</span>
@@ -149,6 +152,19 @@ export function MobileMenu({ open, onClose, categories, telegramHref }: MobileMe
 
       <div className="flex flex-col gap-4 border-t border-border px-4 py-6">
         <LanguageSwitcher />
+        {telHref && (
+          <a
+            href={telHref}
+            onClick={onClose}
+            className={cn(
+              "inline-flex items-center gap-2 text-sm font-medium text-ink",
+              "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-strong",
+            )}
+          >
+            <IconPhone className="size-5" />
+            {siteConfig.phone}
+          </a>
+        )}
         <a
           href={telegramHref}
           target="_blank"
@@ -162,6 +178,21 @@ export function MobileMenu({ open, onClose, categories, telegramHref }: MobileMe
           <IconTelegram className="size-5" />
           {ru.header.telegramLink}
         </a>
+        {whatsappHref && (
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onClose}
+            className={cn(
+              "inline-flex items-center gap-2 text-sm font-medium text-ink",
+              "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-strong",
+            )}
+          >
+            <IconWhatsApp className="size-5" />
+            {ru.header.whatsappLink}
+          </a>
+        )}
       </div>
     </div>
   );

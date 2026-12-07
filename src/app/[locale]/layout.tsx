@@ -69,6 +69,11 @@ export async function generateMetadata({
       locale: OG_LOCALE[locale],
       alternateLocale: routing.locales.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
       siteName: "Da Vinchi Hair",
+      images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Da Vinchi Hair" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: ["/og-image.jpg"],
     },
   };
 }

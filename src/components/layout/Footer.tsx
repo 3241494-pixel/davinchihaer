@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import type { CatalogSection } from "@/lib/content/types";
-import { siteConfig } from "@/config/site";
+import { formatSiteAddress, formatSiteOwner, phoneHref, siteConfig } from "@/config/site";
 import { getLocale } from "next-intl/server";
 import { getTypedMessages } from "@/i18n/get-messages";
 import type { Locale } from "@/i18n/routing";
@@ -29,7 +29,9 @@ export async function Footer() {
     label: ru.catalogSections[section],
   }));
   const year = new Date().getFullYear();
-  const whatsappHref = buildWhatsAppLink({ locale: (await getLocale()) as Locale });
+  const locale = (await getLocale()) as Locale;
+  const whatsappHref = buildWhatsAppLink({ locale });
+  const telHref = phoneHref();
 
   return (
     <footer className="border-t border-border bg-surface">
@@ -117,9 +119,13 @@ export async function Footer() {
             <h2 className="caps font-medium text-ink-strong">{ru.footer.contactsTitle}</h2>
             <p className="text-sm text-ink-muted">
               <span className="sr-only">{ru.footer.addressLabel}: </span>
-              {siteConfig.address.street && `${siteConfig.address.street}, `}
-              {siteConfig.address.city}, {siteConfig.address.country}
+              {formatSiteAddress(locale)}
             </p>
+            {telHref && (
+              <a href={telHref} aria-label={`${ru.header.phoneLink}: ${siteConfig.phone}`} className={footerLinkClasses}>
+                {siteConfig.phone}
+              </a>
+            )}
             <Link href="/contacts" className={footerLinkClasses}>
               {ru.nav.contacts}
             </Link>
@@ -161,9 +167,12 @@ export async function Footer() {
         </div>
 
         <div className="mt-10 flex flex-col gap-4 border-t border-border pt-6 md:flex-row md:items-center md:justify-between">
-          <p className="text-xs text-ink-muted">
-            {ru.footer.copyright.replace("{year}", String(year))}
-          </p>
+          <div className="flex flex-col gap-1">
+            <p className="text-xs text-ink-muted">
+              {ru.footer.copyright.replace("{year}", String(year))}
+            </p>
+            <p className="text-xs text-ink-muted">{formatSiteOwner(ru.footer.owner, locale)}</p>
+          </div>
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/privacy" className={cn(footerLinkClasses, "text-xs")}>
               {ru.footer.legal.privacy}
