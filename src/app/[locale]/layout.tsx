@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { shareMetadata } from "@/lib/seo/share";
 import { Analytics } from "@/components/analytics/Analytics";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Header } from "@/components/layout/Header";
@@ -13,12 +14,6 @@ import { buildLanguageAlternates } from "@/i18n/alternates";
 import { routing, type Locale } from "@/i18n/routing";
 import { siteConfig } from "@/config/site";
 import "../globals.css";
-
-const OG_LOCALE: Record<Locale, string> = {
-  ru: "ru_RU",
-  en: "en_US",
-  ka: "ka_GE",
-};
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -47,18 +42,7 @@ export async function generateMetadata({
     robots: siteConfig.indexable
       ? { index: true, follow: true }
       : { index: false, follow: false },
-    openGraph: {
-      locale: OG_LOCALE[locale],
-      alternateLocale: routing.locales.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
-      siteName: "Da Vinchi Hair",
-      description: shareDescription,
-      images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Da Vinchi Hair" }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      description: shareDescription,
-      images: ["/og-image.jpg"],
-    },
+    ...shareMetadata(locale, shareDescription),
   };
 }
 

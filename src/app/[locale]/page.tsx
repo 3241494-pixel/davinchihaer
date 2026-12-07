@@ -19,8 +19,28 @@ import { Reviews } from "@/components/sections/home/Reviews";
 import { FaqSection } from "@/components/sections/home/FaqSection";
 import { ContactLeadSection } from "@/components/sections/home/ContactLeadSection";
 import type { Locale } from "@/i18n/routing";
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { shareMetadata } from "@/lib/seo/share";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/seo/json-ld";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: Locale }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  const en = await getTranslations({ locale: "en", namespace: "meta" });
+  return {
+    // absolute: без шаблона «%s | Da Vinchi Hair», бренд уже в заголовке.
+    title: { absolute: t("homeTitle") },
+    description: t("siteDescription"),
+    // Превью ссылки на главную — на английском для всех языков.
+    ...shareMetadata(locale, t("shareDescription"), en("homeTitle")),
+  };
+}
 
 export default async function Home({
   params,

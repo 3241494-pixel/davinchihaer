@@ -17,6 +17,7 @@
   },
   "header": {
     "logoAlt": "Da Vinchi Hair — მთავარ გვერდზე",
+    "logoImageAlt": "Da Vinchi Hair-ის ლოგო",
     "openMenu": "მენიუს გახსნა",
     "closeMenu": "მენიუს დახურვა",
     "mobileMenuLabel": "მობილური მენიუ",
@@ -1135,7 +1136,8 @@
     "telegram": "მოგვწერეთ Telegram-ში"
   },
   "meta": {
-    "siteDescription": "თმა და სისტემები Tape-In ლენტური დაგრძელებისთვის",
-    "shareDescription": "Hair and systems for Tape-In tape extensions. Tbilisi, worldwide delivery."
+    "siteDescription": "Tape-In ლენტური დაგრძელების თმა თბილისში: სლავური და აზიური თმა, მასალები, საბითუმო ოსტატებისთვის და სწავლება. ელფერისა და სიგრძის შერჩევა, მიწოდება მთელ მსოფლიოში.",
+    "shareDescription": "Hair and systems for Tape-In tape extensions. Tbilisi, worldwide delivery.",
+    "homeTitle": "Tape-In თმის დაგრძელება თბილისში — Da Vinchi Hair"
   }
 }

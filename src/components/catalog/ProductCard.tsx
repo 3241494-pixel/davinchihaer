@@ -82,7 +82,7 @@ export function ProductCard({ product, colorsByCode, imageExists, priority }: Pr
             {hoverImage && (
               <Image
                 src={hoverImage.src}
-                alt=""
+                alt={pickLocale(hoverImage.alt, locale)}
                 aria-hidden
                 fill
                 sizes="(min-width: 1280px) 22vw, (min-width: 640px) 30vw, 50vw"
