@@ -8,6 +8,8 @@ import { getTypedMessages } from "@/i18n/get-messages";
 import { setRequestLocale } from "next-intl/server";
 import { buildLanguageAlternates } from "@/i18n/alternates";
 import type { Locale } from "@/i18n/routing";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { courseSchema } from "@/lib/seo/json-ld";
 
 type PageProps = { params: Promise<{ locale: Locale }> };
 
@@ -34,7 +36,9 @@ export default async function AcademyOfflinePage({ params }: PageProps) {
   });
 
   return (
-    <ContentPageLayout
+    <>
+      <JsonLd data={courseSchema({ name: copy.title, description: copy.description, href: "/academy/offline", locale, mode: "onsite" })} />
+      <ContentPageLayout
       title={copy.title}
       description={copy.description}
       breadcrumbs={[
@@ -114,5 +118,6 @@ export default async function AcademyOfflinePage({ params }: PageProps) {
         </div>
       }
     />
+    </>
   );
 }

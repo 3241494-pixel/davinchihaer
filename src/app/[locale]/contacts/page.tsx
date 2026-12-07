@@ -8,6 +8,8 @@ import { getTypedMessages } from "@/i18n/get-messages";
 import { setRequestLocale } from "next-intl/server";
 import { buildLanguageAlternates } from "@/i18n/alternates";
 import type { Locale } from "@/i18n/routing";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { organizationSchema } from "@/lib/seo/json-ld";
 
 type PageProps = { params: Promise<{ locale: Locale }> };
 
@@ -33,7 +35,9 @@ export default async function ContactsPage({ params }: PageProps) {
   const whatsappHref = buildWhatsAppLink({ locale });
 
   return (
-    <ContentPageLayout
+    <>
+      <JsonLd data={organizationSchema(locale)} />
+      <ContentPageLayout
       title={copy.title}
       description={copy.description}
       breadcrumbs={[{ label: ru.nav.contacts }]}
@@ -112,5 +116,6 @@ export default async function ContactsPage({ params }: PageProps) {
         </div>
       }
     />
+    </>
   );
 }

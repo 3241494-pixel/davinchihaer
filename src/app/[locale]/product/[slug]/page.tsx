@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { productSchema } from "@/lib/seo/json-ld";
 import { Container } from "@/components/ui/Container";
 import { Gallery } from "@/components/product/Gallery";
 import { VariantProvider } from "@/components/product/variant-context";
@@ -108,9 +110,15 @@ export default async function ProductPage({
       ? ATTACHMENT_VIDEOS[product.attachment]
       : MATERIAL_VIDEOS[product.materialType];
 
+  const productJsonLd = productSchema(
+    { ...product, images: product.images.filter((image) => publicImageExists(image.src)) },
+    locale,
+  );
+
   return (
     <VariantProvider product={product} colors={colors}>
       <Container className="flex flex-col gap-10 py-8 md:py-12">
+        {productJsonLd && <JsonLd data={productJsonLd} />}
         <Breadcrumbs
           items={[
             { label: ru.nav.catalog, href: "/catalog" },
