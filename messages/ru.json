@@ -1138,6 +1138,11 @@
   "meta": {
     "siteDescription": "Волосы для ленточного наращивания Tape-In в Тбилиси: славянские и азиатские волосы, материалы, опт для мастеров и обучение. Подбор оттенка и длины, доставка по миру.",
     "shareDescription": "Hair and systems for Tape-In tape extensions. Tbilisi, worldwide delivery.",
-    "homeTitle": "Волосы для наращивания Tape-In в Тбилиси — Da Vinchi Hair"
+    "homeTitle": "Волосы для наращивания Tape-In в Тбилиси — Da Vinchi Hair",
+    "catalogTitle": {
+      "hub": "Каталог волос и материалов для наращивания Tape-In",
+      "hair": "Волосы для наращивания Tape-In — каталог",
+      "materials": "Материалы для ленточного наращивания: скотч, праймер, ремувер"
+    }
   }
 }

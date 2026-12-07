@@ -1138,6 +1138,11 @@
   "meta": {
     "siteDescription": "Tape-In ლენტური დაგრძელების თმა თბილისში: სლავური და აზიური თმა, მასალები, საბითუმო ოსტატებისთვის და სწავლება. ელფერისა და სიგრძის შერჩევა, მიწოდება მთელ მსოფლიოში.",
     "shareDescription": "Hair and systems for Tape-In tape extensions. Tbilisi, worldwide delivery.",
-    "homeTitle": "Tape-In თმის დაგრძელება თბილისში — Da Vinchi Hair"
+    "homeTitle": "Tape-In თმის დაგრძელება თბილისში — Da Vinchi Hair",
+    "catalogTitle": {
+      "hub": "Tape-In დაგრძელების თმა და მასალები — კატალოგი",
+      "hair": "Tape-In დაგრძელების თმა — კატალოგი",
+      "materials": "მასალები ლენტური დაგრძელებისთვის: სკოჩი, პრაიმერი, რიმუვერი"
+    }
   }
 }

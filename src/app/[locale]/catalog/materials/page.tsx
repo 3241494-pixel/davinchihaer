@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   setRequestLocale(locale);
   const ru = await getTypedMessages();
   return {
-    title: `${ru.catalogSections.materials}`,
+    title: ru.meta.catalogTitle.materials,
     description: ru.catalog.sectionIntro.materials[0],
     alternates: buildLanguageAlternates("/catalog/materials", locale),
   };
