@@ -1,6 +1,7 @@
 "use client";
 
 import { Link, useRouter } from "@/i18n/navigation";
+import { track } from "@/lib/analytics";
 import { FilterControls } from "./FilterControls";
 import { buildCatalogHref, type EditableFilters } from "@/lib/catalog/search-params";
 import { useTypedMessages } from "@/i18n/use-messages";
@@ -20,6 +21,7 @@ export function FiltersDesktop({ pathname, filters, colors, weightRange, hasPric
 
   function handleChange(next: EditableFilters) {
     router.push(buildCatalogHref(pathname, next), { scroll: false });
+    track("filter_apply", { catalog: pathname });
   }
 
   return (
