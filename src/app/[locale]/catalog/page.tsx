@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   setRequestLocale(locale);
   const ru = await getTypedMessages();
   return {
-    title: `${ru.catalog.heading}`,
+    title: ru.meta.catalogTitle.hub,
     description: ru.catalog.hubDescription,
     alternates: buildLanguageAlternates("/catalog", locale),
   };

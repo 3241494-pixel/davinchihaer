@@ -22,7 +22,7 @@ export async function generateMetadata({
   setRequestLocale(locale);
   const ru = await getTypedMessages();
   return {
-    title: `${ru.catalogSections.hair}`,
+    title: ru.meta.catalogTitle.hair,
     description: ru.catalog.sectionIntro.hair[0],
     alternates: buildLanguageAlternates("/catalog/hair", locale),
   };
