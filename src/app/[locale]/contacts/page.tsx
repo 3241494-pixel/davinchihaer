@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { ContentPageLayout } from "@/components/content/ContentPageLayout";
 import { RetailLeadForm } from "@/components/forms/RetailLeadForm";
-import { IconInstagram, IconTelegram, IconWhatsApp } from "@/components/ui/icons";
+import { IconInstagram, IconPhone, IconTelegram, IconWhatsApp } from "@/components/ui/icons";
 import { buildWhatsAppLink } from "@/lib/messenger";
-import { formatSiteAddress, siteConfig } from "@/config/site";
+import { formatSiteAddress, phoneHref, siteConfig } from "@/config/site";
 import { getTypedMessages } from "@/i18n/get-messages";
 import { setRequestLocale } from "next-intl/server";
 import { buildLanguageAlternates } from "@/i18n/alternates";
@@ -28,6 +28,7 @@ export default async function ContactsPage({ params }: PageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
   const ru = await getTypedMessages();
+  const telHref = phoneHref();
   const copy = ru.pages.contacts;
   const whatsappHref = buildWhatsAppLink({ locale });
 
@@ -62,6 +63,15 @@ export default async function ContactsPage({ params }: PageProps) {
             <div className="flex flex-col gap-2">
               <h2 className="font-heading text-xl text-ink-strong">{copy.socialHeading}</h2>
               <div className="flex flex-col gap-2">
+                {telHref && (
+                  <a
+                    href={telHref}
+                    className="inline-flex items-center gap-2 text-sm text-ink underline-offset-4 hover:underline"
+                  >
+                    <IconPhone className="size-4" />
+                    {siteConfig.phone}
+                  </a>
+                )}
                 <a
                   href={siteConfig.telegramBotUrl}
                   target="_blank"

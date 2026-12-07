@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import type { CatalogSection } from "@/lib/content/types";
-import { formatSiteAddress, formatSiteOwner, siteConfig } from "@/config/site";
+import { formatSiteAddress, formatSiteOwner, phoneHref, siteConfig } from "@/config/site";
 import { getLocale } from "next-intl/server";
 import { getTypedMessages } from "@/i18n/get-messages";
 import type { Locale } from "@/i18n/routing";
@@ -31,6 +31,7 @@ export async function Footer() {
   const year = new Date().getFullYear();
   const locale = (await getLocale()) as Locale;
   const whatsappHref = buildWhatsAppLink({ locale });
+  const telHref = phoneHref();
 
   return (
     <footer className="border-t border-border bg-surface">
@@ -120,6 +121,11 @@ export async function Footer() {
               <span className="sr-only">{ru.footer.addressLabel}: </span>
               {formatSiteAddress(locale)}
             </p>
+            {telHref && (
+              <a href={telHref} aria-label={`${ru.header.phoneLink}: ${siteConfig.phone}`} className={footerLinkClasses}>
+                {siteConfig.phone}
+              </a>
+            )}
             <Link href="/contacts" className={footerLinkClasses}>
               {ru.nav.contacts}
             </Link>

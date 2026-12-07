@@ -37,7 +37,7 @@ export interface SiteConfig {
   address: SiteAddress;
   /** TODO_CLIENT: резервный email для дублирования заявок не предоставлен. */
   email?: string;
-  /** TODO_CLIENT: телефон не предоставлен. */
+  /** Телефон для звонков; в ссылку tel: идут только цифры и «+». */
   phone?: string;
   /** Номер WhatsApp для wa.me-ссылок; в ссылку идут только цифры. */
   whatsappNumber?: string;
@@ -64,6 +64,8 @@ export const siteConfig: SiteConfig = {
     city: { ru: "Тбилиси", en: "Tbilisi", ka: "თბილისი" },
     country: { ru: "Грузия", en: "Georgia", ka: "საქართველო" },
   },
+  // Телефон для звонков (Роман, 2026-12-07).
+  phone: "+995 591 90 89 36",
   // Рабочий номер для заявок (Роман, 2026-10-20).
   whatsappNumber: "+380 63 807 8186",
   showDemoBadge: false,
@@ -80,4 +82,10 @@ export function formatSiteOwner(template: string, locale: Locale): string {
   return template
     .replace("{name}", siteConfig.owner.name[locale])
     .replace("{id}", siteConfig.owner.idNumber);
+}
+
+/** Ссылка tel: для siteConfig.phone; null — телефон не задан. */
+export function phoneHref(): string | null {
+  if (!siteConfig.phone) return null;
+  return `tel:${siteConfig.phone.replace(/[^\d+]/g, "")}`;
 }

@@ -24,7 +24,8 @@
     "telegramLink": "Написать в Telegram",
     "allCatalogLink": "Весь каталог",
     "announcement": "Доставка по миру · Тбилиси",
-    "whatsappLink": "Написать в WhatsApp"
+    "whatsappLink": "Написать в WhatsApp",
+    "phoneLink": "Позвонить"
   },
   "languageSwitcher": {
     "label": "Язык",

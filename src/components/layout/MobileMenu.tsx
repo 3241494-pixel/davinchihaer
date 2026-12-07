@@ -3,7 +3,8 @@
 import { Link } from "@/i18n/navigation";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/components/ui/cn";
-import { IconChevronDown, IconClose, IconTelegram, IconWhatsApp } from "@/components/ui/icons";
+import { phoneHref, siteConfig } from "@/config/site";
+import { IconChevronDown, IconClose, IconPhone, IconTelegram, IconWhatsApp } from "@/components/ui/icons";
 import { useTypedMessages } from "@/i18n/use-messages";
 import { getNavItems } from "./nav-items";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -23,6 +24,7 @@ export interface MobileMenuProps {
 export function MobileMenu({ open, onClose, categories, telegramHref, whatsappHref }: MobileMenuProps) {
   const ru = useTypedMessages();
   const navItems = getNavItems(ru);
+  const telHref = phoneHref();
   const panelRef = useRef<HTMLDivElement>(null);
   const [catalogOpen, setCatalogOpen] = useState(false);
 
@@ -150,6 +152,19 @@ export function MobileMenu({ open, onClose, categories, telegramHref, whatsappHr
 
       <div className="flex flex-col gap-4 border-t border-border px-4 py-6">
         <LanguageSwitcher />
+        {telHref && (
+          <a
+            href={telHref}
+            onClick={onClose}
+            className={cn(
+              "inline-flex items-center gap-2 text-sm font-medium text-ink",
+              "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-strong",
+            )}
+          >
+            <IconPhone className="size-5" />
+            {siteConfig.phone}
+          </a>
+        )}
         <a
           href={telegramHref}
           target="_blank"
