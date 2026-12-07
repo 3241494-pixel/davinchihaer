@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { NextIntlClientProvider } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
-import { Cormorant_Garamond, Inter, Noto_Sans_Georgian, Noto_Serif_Georgian } from "next/font/google";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -13,28 +12,6 @@ import { buildLanguageAlternates } from "@/i18n/alternates";
 import { routing, type Locale } from "@/i18n/routing";
 import { siteConfig } from "@/config/site";
 import "../globals.css";
-
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
-const notoSerifGeorgian = Noto_Serif_Georgian({
-  variable: "--font-noto-serif-ka",
-  subsets: ["georgian"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const notoSansGeorgian = Noto_Sans_Georgian({
-  variable: "--font-noto-sans-ka",
-  subsets: ["georgian"],
-});
 
 const OG_LOCALE: Record<Locale, string> = {
   ru: "ru_RU",
@@ -92,13 +69,11 @@ export default async function LocaleLayout({
   const messages = await getTypedMessages();
 
   return (
-    // Переменные next/font висят на <html>: --font-heading и --font-sans из @theme
-    // объявлены на :root и ссылаются на них. Если повесить их на <body>, var() на
-    // :root не разрешится и заголовки с текстом уйдут в системный шрифт.
+    // Шрифты подключены локально в src/app/fonts.css (переменные --font-* на :root).
     <html
       lang={locale}
       data-locale={locale}
-      className={`${cormorant.variable} ${inter.variable} ${notoSerifGeorgian.variable} ${notoSansGeorgian.variable} scroll-smooth`}
+      className="scroll-smooth"
     >
       <body className="antialiased">
         <NextIntlClientProvider>
