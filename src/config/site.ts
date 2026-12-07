@@ -19,8 +19,7 @@ export interface SiteConfig {
   owner: SiteOwner;
   /**
    * Адрес, где сайт реально открывается: из него собираются canonical, hreflang,
-   * sitemap и robots.txt. TODO_CLIENT: домен ещё не куплен (бриф, раздел 8),
-   * пока это адрес Cloudflare Pages. После покупки домена — заменить здесь.
+   * sitemap и robots.txt. Домен куплен 2026-12-07.
    */
   url: string;
   /**
@@ -55,7 +54,7 @@ export const siteConfig: SiteConfig = {
     name: { ru: "Светлана Делягина", en: "Svetlana Delyagina", ka: "სვეტლანა დელიაგინა" },
     idNumber: "322779926",
   },
-  url: "https://davinchihaer.pages.dev",
+  url: "https://davinchihair.com",
   indexable: false,
   // Рабочий контакт для заявок (Роман, 2026-10-20).
   telegramBotUrl: "https://t.me/svetlana_delyagina",
