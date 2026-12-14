@@ -9,6 +9,8 @@ import { getTypedMessages } from "@/i18n/get-messages";
 import { buildLanguageAlternates } from "@/i18n/alternates";
 import type { CatalogSection } from "@/lib/content/types";
 import type { Locale } from "@/i18n/routing";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema } from "@/lib/seo/json-ld";
 
 type PageProps = { params: Promise<{ locale: Locale }> };
 
@@ -35,6 +37,15 @@ export default async function CatalogPage({ params }: PageProps) {
 
   return (
     <Container className="pb-16">
+      <JsonLd
+        data={breadcrumbSchema(
+          [
+            { label: ru.breadcrumbs.home, href: "/" },
+            { label: ru.catalog.heading, href: "/catalog" },
+          ],
+          locale,
+        )}
+      />
       <header className="flex flex-col gap-4 py-8 md:py-12">
         <h1 className="font-heading text-4xl text-ink-strong">{ru.catalog.heading}</h1>
         <p className="max-w-3xl text-base text-ink-muted">{ru.catalog.hubDescription}</p>

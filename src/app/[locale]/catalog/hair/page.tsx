@@ -12,6 +12,8 @@ import { buildImageExistsMap } from "@/lib/image-exists";
 import { getTypedMessages } from "@/i18n/get-messages";
 import { buildLanguageAlternates } from "@/i18n/alternates";
 import type { Locale } from "@/i18n/routing";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, itemListSchema } from "@/lib/seo/json-ld";
 
 type PageProps = { params: Promise<{ locale: Locale }> };
 
@@ -38,6 +40,19 @@ export default async function CatalogHairPage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbSchema(
+            [
+              { label: ru.breadcrumbs.home, href: "/" },
+              { label: ru.catalog.heading, href: "/catalog" },
+              { label: ru.catalogSections.hair, href: "/catalog/hair" },
+            ],
+            locale,
+          ),
+          itemListSchema(ru.catalogSections.hair, products, locale),
+        ]}
+      />
       <CatalogView
         pathname="/catalog/hair"
         products={products}
