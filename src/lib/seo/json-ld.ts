@@ -163,3 +163,23 @@ export function productSchema(product: Product, locale: Locale): JsonLdObject | 
     })),
   };
 }
+
+/** Список товаров раздела каталога: название и ссылка на карточку, без цен. */
+export function itemListSchema(
+  name: string,
+  products: Pick<Product, "slug" | "title">[],
+  locale: Locale,
+): JsonLdObject {
+  return {
+    "@context": CONTEXT,
+    "@type": "ItemList",
+    name,
+    numberOfItems: products.length,
+    itemListElement: products.map((product, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: product.title[locale],
+      url: absoluteUrl(`/product/${product.slug}`, locale),
+    })),
+  };
+}

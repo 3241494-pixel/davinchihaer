@@ -8,6 +8,8 @@ import { buildImageExistsMap } from "@/lib/image-exists";
 import { getTypedMessages } from "@/i18n/get-messages";
 import { buildLanguageAlternates } from "@/i18n/alternates";
 import type { Locale } from "@/i18n/routing";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, itemListSchema } from "@/lib/seo/json-ld";
 
 type PageProps = { params: Promise<{ locale: Locale }> };
 
@@ -28,10 +30,24 @@ export default async function CatalogMaterialsPage({ params }: PageProps) {
   setRequestLocale(locale);
 
   const materials = getMaterials();
+  const ru = await getTypedMessages();
   const colorsByCode = new Map(getColors().map((color) => [color.code, color] as const));
 
   return (
     <Container className="pb-16">
+      <JsonLd
+        data={[
+          breadcrumbSchema(
+            [
+              { label: ru.breadcrumbs.home, href: "/" },
+              { label: ru.catalog.heading, href: "/catalog" },
+              { label: ru.catalogSections.materials, href: "/catalog/materials" },
+            ],
+            locale,
+          ),
+          itemListSchema(ru.catalogSections.materials, materials, locale),
+        ]}
+      />
       <CategoryIntro section="materials" />
       <ProductGrid
         products={materials}
